@@ -1,0 +1,46 @@
+@host = http://localhost:5107
+@apiKey = dev-api-key
+
+### Health check
+GET {{host}}/health
+
+### OpenAPI document
+GET {{host}}/openapi.json
+
+### Create a barrel
+POST {{host}}/api/barrels
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "Training Barrel",
+  "material": "Oak",
+  "capacity": 12
+}
+
+### List barrels
+GET {{host}}/api/barrels
+X-Api-Key: {{apiKey}}
+
+### Replace this id after creating a barrel
+@barrelId = 00000000-0000-0000-0000-000000000000
+
+### Create a monkey
+POST {{host}}/api/monkeys
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "barrelId": "{{barrelId}}",
+  "name": "Milo",
+  "species": "Capuchin",
+  "age": 4
+}
+
+### List monkeys
+GET {{host}}/api/monkeys
+X-Api-Key: {{apiKey}}
+
+### List monkeys by barrel
+GET {{host}}/api/monkeys?barrelId={{barrelId}}
+X-Api-Key: {{apiKey}}
